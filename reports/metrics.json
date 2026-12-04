@@ -1,0 +1,46 @@
+{
+  "source": "Real \u00b7 UCI Online Retail II",
+  "raw": 1067371,
+  "cleaned": 797815,
+  "winner": "Elastic Net",
+  "test": {
+    "accuracy": 0.7219047619047619,
+    "precision": 0.739938080495356,
+    "recall": 0.7940199335548173,
+    "f1": 0.7660256410256411,
+    "roc_auc": 0.780656739439962,
+    "confusion": [
+      [
+        280,
+        168
+      ],
+      [
+        124,
+        478
+      ]
+    ]
+  },
+  "searches": {
+    "Pruned tree": {
+      "ccp_alpha": 0.001,
+      "max_depth": 5
+    },
+    "Random forest": {
+      "min_samples_leaf": 12,
+      "max_depth": 5
+    },
+    "Random forest OOB accuracy": 0.7396999285544177,
+    "Extra trees OOB accuracy": 0.7370802572040962
+  },
+  "pca": 0.4556414373949096,
+  "hierarchy": 0.25261387097705573,
+  "stats": [
+    "Do the groups differ in mean past spend? p = 1.35e-14. Mean spend differs between the groups.",
+    "Does churn vary by segment? p = 5.33e-195. Segment and churn are associated."
+  ],
+  "spend": {
+    "mae": 510.53558031100505,
+    "r2": 0.5422655318756313
+  },
+  "seconds": 105
+}

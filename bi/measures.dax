@@ -1,0 +1,25 @@
+-- Create each measure separately in Power BI Desktop.
+Total Sales = SUM(sales_monthly[sales])
+
+Orders = SUM(sales_monthly[orders])
+
+Active Customers = DISTINCTCOUNT(sales_monthly[customer_id])
+
+Churn Rate = AVERAGE(churn_scores[churn])
+
+High Risk Customers = CALCULATE(COUNTROWS(churn_scores), churn_scores[probability] >= 0.7)
+
+Average Risk Score = AVERAGE(churn_scores[probability])
+
+Revenue at Risk = CALCULATE(SUM(churn_scores[recent_spend]), churn_scores[probability] >= 0.7)
+
+Sales Month over Month =
+VAR CurrentMonth = MAX(sales_monthly[month])
+VAR PreviousSales =
+    CALCULATE([Total Sales], REMOVEFILTERS(sales_monthly[month]),
+              sales_monthly[month] = EDATE(CurrentMonth, -1))
+RETURN IF(HASONEVALUE(sales_monthly[month]), DIVIDE([Total Sales] - PreviousSales, PreviousSales))
+
+-- New column in churn_scores, not a measure.
+Risk Band = SWITCH(TRUE(), churn_scores[probability] >= 0.7, "High",
+                   churn_scores[probability] >= 0.4, "Medium", "Low")

@@ -1,0 +1,18 @@
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.8,<1.9
+matplotlib>=3.9
+seaborn>=0.13.2
+joblib>=1.4
+threadpoolctl>=3.5
+streamlit>=1.50
+SQLAlchemy>=2.0
+python-calamine>=0.3
+lightgbm>=4.5
+pytest>=8
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
+jupyterlab>=4.2
+gnumake==4.4.1; sys_platform == 'win32'
